@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Development Accelerator — Alpha Equity Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #1a2e4a;
+    --navy-dark:  #111f33;
+    --navy-mid:   #243d5e;
+    --blue:       #2563a8;
+    --blue-light: #3b82c4;
+    --blue-pale:  #e8f0f9;
+    --white:      #ffffff;
+    --off-white:  #f7f9fc;
+    --gray-50:    #f0f4f8;
+    --gray-100:   #e2e8f0;
+    --gray-300:   #a0aec0;
+    --gray-600:   #4a5568;
+    --gray-800:   #1a202c;
+    --green:      #1a7a4a;
+    --green-bg:   #e8f5ee;
+    --red:        #c0392b;
+    --red-bg:     #fdf0ef;
+    --gold:       #b7882c;
+    --gold-bg:    #fdf6e8;
+    --shadow-sm:  0 1px 4px rgba(26,46,74,0.08);
+    --shadow-md:  0 4px 16px rgba(26,46,74,0.12);
+    --shadow-lg:  0 8px 32px rgba(26,46,74,0.15);
+    --radius:     8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--off-white);
+    color: var(--gray-800);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy-dark);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: white;
+    letter-spacing: -1px;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .logo-text strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .logo-text span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, #2a4a72 100%);
+    padding: 64px 40px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 45%;
+    background: url('https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=800&q=70') center/cover;
+    opacity: 0.15;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.15;
+    max-width: 640px;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    max-width: 560px;
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.75);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── MODULE NAV TABS ── */
+  .module-nav {
+    background: white;
+    border-bottom: 2px solid var(--gray-100);
+    position: sticky;
+    top: 64px;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .module-nav::-webkit-scrollbar { display: none; }
+  .module-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 24px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 18px 22px 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--gray-300);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+  .tab-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray-600);
+  }
+  .tab-btn.active .tab-num {
+    background: var(--blue);
+    color: white;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── MODULE PANELS ── */
+  .module { display: none; padding-top: 48px; animation: fadeUp 0.3s ease; }
+  .module.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MODULE INTRO BANNER ── */
+  .module-banner {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 40px;
+    overflow: hidden;
+    position: relative;
+  }
+  .module-banner-img {
+    width: 220px;
+    height: 140px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+  .module-banner-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 8px;
+  }
+  .module-banner h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .module-banner p {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  @media (max-width: 640px) {
+    .module-banner { flex-direction: column; }
+    .module-banner-img { width: 100%; height: 160px; }
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    background: var(--blue-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-header h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-header .section-sub {
+    font-size: 13px;
+    color: var(--gray-300);
+    font-weight: 400;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .card h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.75;
+  }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 5px; }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body {}
+  .callout-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .callout p, .callout li { font-size: 14px; line-height: 1.7; }
+  .callout ul { padding-left: 18px; }
+  .callout li { margin-bottom: 4px; }
+
+  .callout.info { background: var(--blue-pale); }
+  .callout.info .callout-label { color: var(--blue); }
+  .callout.info p, .callout.info li { color: #1e3a5f; }
+
+  .callout.success { background: var(--green-bg); }
+  .callout.success .callout-label { color: var(--green); }
+  .callout.success p, .callout.success li { color: #14532d; }
+
+  .callout.warning { background: var(--gold-bg); }
+  .callout.warning .callout-label { color: var(--gold); }
+  .callout.warning p, .callout.warning li { color: #78350f; }
+
+  .callout.danger { background: var(--red-bg); }
+  .callout.danger .callout-label { color: var(--red); }
+  .callout.danger p, .callout.danger li { color: #7f1d1d; }
+
+  /* ── TERM TOOLTIP ── */
+  .term {
+    border-bottom: 1.5px dashed var(--blue);
+    cursor: help;
+    color: var(--blue);
+    position: relative;
+  }
+  .term:hover::after {
+    content: attr(data-def);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: white;
+    font-size: 12.5px;
+    line-height: 1.55;
+    padding: 10px 14px;
+    border-radius: 6px;
+    width: 260px;
+    z-index: 300;
+    pointer-events: none;
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .data-table thead { background: var(--navy); }
+  .data-table th {
+    color: rgba(255,255,255,0.9);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 13px 18px;
+    color: var(--gray-600);
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: var(--gray-50); }
+  .data-table td:first-child { color: var(--navy); font-weight: 600; }
+
+  /* ── ACCORDION ── */
+  .accordion {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .accordion-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 22px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .accordion-btn:hover { background: var(--gray-50); }
+  .accordion-btn.open { background: var(--blue-pale); color: var(--blue); border-bottom: 1px solid var(--gray-100); }
+  .acc-arrow {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    color: var(--gray-600);
+    flex-shrink: 0;
+    transition: transform 0.25s, background 0.2s;
+  }
+  .accordion-btn.open .acc-arrow { transform: rotate(180deg); background: var(--blue); color: white; }
+  .accordion-content {
+    display: none;
+    padding: 20px 22px 22px;
+  }
+  .accordion-content.open { display: block; }
+  .accordion-content p, .accordion-content li { font-size: 14px; color: var(--gray-600); line-height: 1.75; }
+  .accordion-content ul { padding-left: 20px; }
+  .accordion-content li { margin-bottom: 6px; }
+
+  /* ── PHOTO CARD ── */
+  .photo-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-100);
+    margin-bottom: 16px;
+  }
+  .photo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-card-body { padding: 16px 20px; }
+  .photo-card-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 5px;
+  }
+  .photo-card h4 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .photo-card p { font-size: 13px; color: var(--gray-600); line-height: 1.65; }
+
+  /* ── PHOTO GRID ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* ── FLOW TIMELINE ── */
+  .flow { margin-bottom: 16px; }
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .flow-step:not(:last-child) .flow-line {
+    position: absolute;
+    left: 19px;
+    top: 46px;
+    width: 2px;
+    bottom: 0;
+    background: var(--gray-100);
+    min-height: 20px;
+  }
+  .flow-dot-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+  .flow-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--blue-pale);
+    border: 2px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .flow-dot.exit { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
+  .flow-body {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    flex: 1;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+  .flow-body h4 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .flow-body p { font-size: 13.5px; color: var(--gray-600); line-height: 1.65; }
+  .flow-body.exit-card { border-color: var(--gold); border-left: 4px solid var(--gold); }
+  .flow-body.exit-card h4 { color: var(--gold); }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .formula-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 24px;
+  }
+  .formula-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .formula-box-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+  .formula-box-item .fi-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 4px; font-weight: 600; letter-spacing: 0.5px; }
+  .formula-box-item .fi-val { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: white; }
+  .formula-op { font-size: 22px; color: var(--blue-light); font-weight: 700; }
+  .formula-result .fi-val { color: #4ade80; }
+  .formula-note { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 16px; font-style: italic; }
+
+  /* ── LOT CONDITION ── */
+  .lot-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) { .lot-row { grid-template-columns: 1fr 1fr; } }
+  .lot-card {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+  .lot-top {
+    height: 6px;
+  }
+  .lot-inner { padding: 18px 14px; }
+  .lot-emoji { font-size: 28px; margin-bottom: 8px; }
+  .lot-stage { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-300); margin-bottom: 4px; }
+  .lot-card h4 { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .lot-card p { font-size: 12px; color: var(--gray-600); line-height: 1.6; }
+
+  /* ── TRACK COMPARE ── */
+  .track-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .track-grid { grid-template-columns: 1fr; } }
+  .track-card {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .track-head {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .track-a .track-head { background: var(--blue-pale); }
+  .track-b .track-head { background: var(--gold-bg); }
+  .track-head-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .track-a .track-head-tag { color: var(--blue); }
+  .track-b .track-head-tag { color: var(--gold); }
+  .track-head h4 { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); }
+  .track-steps { padding: 14px 22px; }
+  .track-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13.5px;
+    color: var(--gray-600);
+  }
+  .track-step:last-child { border-bottom: none; }
+  .ts-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .track-a .ts-num { background: var(--blue-pale); color: var(--blue); }
+  .track-b .ts-num { background: var(--gold-bg); color: var(--gold); }
+
+  /* ── HURDLE CARDS ── */
+  .hurdle-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) { .hurdle-row { grid-template-columns: 1fr 1fr; } }
+  .hurdle-card {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .hurdle-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .hurdle-big {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--blue-pale);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hurdle-card h4 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .hurdle-card p { font-size: 12.5px; color: var(--gray-600); line-height: 1.6; }
+
+  /* ── STORY CHAIN ── */
+  .story-chain {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    margin-bottom: 16px;
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .story-node {
+    flex: 1;
+    min-width: 140px;
+    padding: 20px 16px;
+    text-align: center;
+    border-right: 1px solid var(--gray-100);
+    position: relative;
+  }
+  .story-node:last-child { border-right: none; }
+  .story-node::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--blue);
+    z-index: 1;
+  }
+  .story-node:last-child::after { display: none; }
+  .sn-label { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  .story-node p { font-size: 12px; color: var(--gray-600); line-height: 1.55; }
+
+  /* ── CASE STUDY TABLE ── */
+  .case-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .case-split { grid-template-columns: 1fr; } }
+  .case-table {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .case-table thead tr { background: var(--navy); }
+  .case-table th { padding: 13px 16px; color: white; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-align: left; }
+  .case-table td { padding: 11px 16px; color: var(--gray-600); border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+  .case-table td:last-child { text-align: right; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+  .case-table tr:last-child td { border-bottom: none; }
+  .case-table .total-row td { background: var(--navy-dark); color: #4ade80; font-weight: 700; font-size: 14px; }
+
+  /* ── CHECKLIST ── */
+  .check-list { list-style: none; padding: 0; margin-bottom: 16px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before {
+    content: '☐';
+    color: var(--blue);
+    font-size: 17px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── STAT HIGHLIGHT ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .stat-row { grid-template-columns: 1fr; } }
+  .stat-card {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-val span { color: var(--blue-light); font-size: 18px; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--gray-100); margin: 32px 0; }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 6px;
+  }
+  .tag-blue { background: var(--blue-pale); color: var(--blue); }
+  .tag-gold { background: var(--gold-bg); color: var(--gold); }
+  .tag-red { background: var(--red-bg); color: var(--red); }
+  .tag-green { background: var(--green-bg); color: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-area">
+    <div class="logo-mark">AE</div>
+    <div class="logo-text">
+      <strong>Alpha Equity Group</strong>
+      <span>Internal Training</span>
+    </div>
+  </div>
+  <div class="header-label">Land Development Accelerator · Study Guide</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Modules 1–4 · Complete Study Notes</div>
+    <h1>Turning Land Into<br>New Housing Communities</h1>
+    <p>A visual, easy-to-reference guide covering every stage of land development — from finding a parcel to raising investor capital. Hover any <span class="term" style="color:rgba(150,200,255,0.9);border-bottom-color:rgba(150,200,255,0.6)" data-def="Like this! Blue underlined terms show plain-English definitions when you hover.">underlined term</span> for a plain-English definition.</p>
+    <div class="hero-chips">
+      <span class="chip">Alpha Equity Group</span>
+      <span class="chip">Cardinal Capital</span>
+      <span class="chip">Blue Sky Builders</span>
+      <span class="chip">Catalyst Strategic Credit Fund</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE NAV -->
+<nav class="module-nav">
+  <div class="module-nav-inner">
+    <button class="tab-btn active" onclick="showModule('m1',this)"><span class="tab-num">1</span>Find the Right Land</button>
+    <button class="tab-btn" onclick="showModule('m2',this)"><span class="tab-num">2</span>Due Diligence</button>
+    <button class="tab-btn" onclick="showModule('m3',this)"><span class="tab-num">3</span>Entitlement Process</button>
+    <button class="tab-btn" onclick="showModule('m4',this)"><span class="tab-num">4</span>Raising Capital</button>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════════
+  MODULE 1
+══════════════════════════════════════════ -->
+<div id="m1" class="module active">
+
+  <div class="module-banner">
+    <img class="module-banner-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=75" alt="Aerial housing subdivision" onerror="this.style.display='none'">
+    <div>
+      <div class="module-banner-num">Module 1 · 57 Minutes</div>
+      <h2>How to Find &amp; Target the Right Land</h2>
+      <p>The strategy is simple: find vacant land right next to where major homebuilders are already building. They've already proven the market works — your job is to find the land they'll want to buy next.</p>
+    </div>
+  </div>
+
+  <!-- CORE STRATEGY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div>
+        <h3>The Core Strategy</h3>
+        <div class="section-sub">Why you target land near national builders</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-label">The Big Idea</div>
+        <p><strong>"Ride the coattails of giants."</strong> National homebuilders (think DR Horton, Lennar, NVR) have already spent millions validating a market — they've analyzed demographics, tested sales prices, and established contractor networks. When you find vacant land next to their active subdivisions, you're buying into a market that's already proven.</p>
+      </div>
+    </div>
+
+    <div class="card-grid-3">
+      <div class="card">
+        <h4>✅ Lower Risk</h4>
+        <p>Builders' presence proves buyers exist. You're not guessing whether homes will sell — you can literally watch them sell next door.</p>
+      </div>
+      <div class="card">
+        <h4>📦 Built-In Buyer</h4>
+        <p>The builder operating nearby is your most likely <span class="term" data-def="The person or company that buys your finished or entitled lots to build homes on them.">end buyer</span>. They already know the market and want more land to expand.</p>
+      </div>
+      <div class="card">
+        <h4>💰 Saves Builders Money</h4>
+        <p>Expanding nearby means less marketing spend, same project manager, same sales office. They pay more for convenient, adjacent land.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENING CHECKLIST -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div>
+        <h3>3-Step Screening Checklist</h3>
+        <div class="section-sub">Run every parcel through this before spending time or money</div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>Step 1 — Size: Can it support 50+ homes?</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <p style="margin-bottom:12px">The economics of land development have large fixed costs — engineering, permits, legal fees — that don't shrink when you have fewer lots. You need enough lots to spread those costs and still make a profit.</p>
+        <ul>
+          <li><strong>Minimum 50 lots</strong> to make the numbers work. Larger is better economics.</li>
+          <li>Target <strong>4–8 homes per acre</strong> — the sweet spot for standard single-family homes</li>
+          <li>Below 4/acre = too spread out, lots cost too much. Above 8/acre = different product type (townhomes, apartments)</li>
+          <li>Quick math: a 10-acre parcel can hold roughly 40–80 homes depending on layout and slopes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>Step 2 — Location: Is it in a growth corridor?</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <p style="margin-bottom:12px">Location isn't just about being a nice area — it's about being where growth is actively happening.</p>
+        <ul>
+          <li><strong>National builders actively building nearby</strong> — this is your #1 signal</li>
+          <li><strong>Within 1 hour of a major city</strong> — builders' supply chains and labor are metro-based</li>
+          <li>Look for growth indicators: new roads, anchor retail (Walmart, Target), new schools</li>
+          <li>Avoid markets where builders are cancelling projects or slowing down</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>Step 3 — Property Details: Can it actually be built on?</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <p style="margin-bottom:12px">A great location with bad site conditions will kill your budget. Screen these quickly before going deeper:</p>
+        <ul>
+          <li><strong>Utilities nearby:</strong> sewer, water, electric, and gas need to be accessible (not 5 miles away)</li>
+          <li><strong>Road access:</strong> property must touch a public road or have a legal path to one</li>
+          <li><strong>No streams or wetlands</strong> — or very minimal. These areas are protected and can't be built on</li>
+          <li><strong>Flat to gently rolling terrain</strong> — steep slopes mean expensive earth-moving</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPOGRAPHY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🗺️</div>
+      <div>
+        <h3>Reading Topography — Why Flat Land Is Cheaper</h3>
+        <div class="section-sub">Slope directly impacts grading costs, which can make or break your margin</div>
+      </div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Topographic_map_example.png/640px-Topographic_map_example.png" alt="Topographic map with contour lines" onerror="this.style.display='none'">
+        <div class="photo-card-body">
+          <div class="photo-card-label">How to Read a Topo Map</div>
+          <h4>Contour Lines = Elevation Changes</h4>
+          <p>Each line represents a specific elevation (e.g. 740 ft, 760 ft). Lines <strong>far apart</strong> = gentle slope = cheap to grade. Lines <strong>bunched together</strong> = steep drop = expensive.</p>
+        </div>
+      </div>
+      <div class="photo-card">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=75" alt="Flat land terrain" onerror="this.style.display='none'">
+        <div class="photo-card-body">
+          <div class="photo-card-label">Target Terrain</div>
+          <h4>Flat to Gently Rolling ✅</h4>
+          <p>This type of land requires minimal <span class="term" data-def="The process of moving earth to create a flat, buildable surface. Also called 'cut and fill.' It's one of the biggest cost line items in horizontal development.">grading</span>. Lower grading costs = better margin per lot = more profit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="callout success">
+        <div class="callout-icon">✅</div>
+        <div class="callout-body">
+          <div class="callout-label">Good Topography</div>
+          <p>Contour lines far apart. Elevation numbers change slowly across the map (e.g. 740 → 760 over a long distance). Gentle hills are fine.</p>
+        </div>
+      </div>
+      <div class="callout danger">
+        <div class="callout-icon">🚫</div>
+        <div class="callout-body">
+          <div class="callout-label">Problem Topography</div>
+          <p>Contour lines close together or overlapping. Numbers jumping quickly (740 → 800 in a short distance). Ravines, ridges, cliff edges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DENSITY & ECONOMICS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div>
+        <h3>Density = Better Economics</h3>
+        <div class="section-sub">More lots on the same land = lower cost per lot = more profit</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-val">4<span>–8</span></div>
+        <div class="stat-label">Units per acre<br>Sweet spot for SFR</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">50<span>+</span></div>
+        <div class="stat-label">Minimum lots<br>For viable economics</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">~<span>$1M</span></div>
+        <div class="stat-label">Target profit<br>On a 50-lot deal</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-body">
+        <div class="callout-label">Why Density Matters</div>
+        <p>Most development costs — engineering, permits, legal — are fixed per project, not per lot. If those costs total $500K, spreading across 50 lots = $10K/lot. Spread across 100 lots = $5K/lot. More lots = bigger margin on the same fixed investment.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>🔧 Tool to Know: LandGlide</h4>
+      <p>A mobile app that shows <span class="term" data-def="Legally defined pieces of land tracked by the county. Each parcel has a unique ID number, owner name, and boundary on record.">parcel</span> boundaries, owner info, topography, and flood zones. Tap any piece of land to instantly see the owner's name, mailing address, and parcel ID — all without leaving your car. Confirm with Michael whether we use LandGlide or Land Insights as our primary tool.</p>
+    </div>
+  </div>
+
+</div><!-- /m1 -->
+
+<!-- ══════════════════════════════════════════
+  MODULE 2
+══════════════════════════════════════════ -->
+<div id="m2" class="module">
+
+  <div class="module-banner">
+    <img class="module-banner-img" src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=75" alt="Civil engineering site plans" onerror="this.style.display='none'">
+    <div>
+      <div class="module-banner-num">Module 2 · 1 Hour 10 Minutes</div>
+      <h2>Due Diligence on Land Deals</h2>
+      <p>Before you commit real money, you need to verify everything about the land — utilities, soil, environmental issues, wetlands, and more. One missed item can turn a great deal into a disaster.</p>
+    </div>
+  </div>
+
+  <!-- TWO TRACKS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🛤️</div>
+      <div>
+        <h3>Two Ways to Make Money in Land Development</h3>
+        <div class="section-sub">Pick your track based on how much capital and time you have</div>
+      </div>
+    </div>
+
+    <div class="track-grid">
+      <div class="track-card track-a">
+        <div class="track-head">
+          <div class="track-head-tag">Track A — Paper Play</div>
+          <h4>Lower Capital · Faster Exit</h4>
+        </div>
+        <div class="track-steps">
+          <div class="track-step"><span class="ts-num">1</span>Find raw land</div>
+          <div class="track-step"><span class="ts-num">2</span>Get city approval (<span class="term" data-def="Government approval to subdivide and develop land. Turns raw acres into legal, sellable lots on paper.">entitlement</span>)</div>
+          <div class="track-step"><span class="ts-num">3</span>Sell the approved paper to a builder</div>
+        </div>
+        <div style="padding:0 22px 18px;font-size:12.5px;color:var(--gray-600)">✔ Less capital needed ✔ Shorter timeline ✔ Lower return per lot</div>
+      </div>
+      <div class="track-card track-b">
+        <div class="track-head">
+          <div class="track-head-tag">Track B — Full Horizontal</div>
+          <h4>More Capital · Higher Return</h4>
+        </div>
+        <div class="track-steps">
+          <div class="track-step"><span class="ts-num">1</span>Buy the approved paper</div>
+          <div class="track-step"><span class="ts-num">2</span>Build roads, utilities, infrastructure</div>
+          <div class="track-step"><span class="ts-num">3</span>Sell <span class="term" data-def="Lots where roads, utilities, and all infrastructure are fully installed. The builder can immediately pull building permits.">finished lots</span> to builders at maximum value</div>
+        </div>
+        <div style="padding:0 22px 18px;font-size:12.5px;color:var(--gray-600)">✔ Higher total return ✔ More control ✔ Longer timeline, more capital required</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOUR LOT CONDITIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏗️</div>
+      <div>
+        <h3>The 4 Stages of Land — Value Increases at Each Stage</h3>
+        <div class="section-sub">Understanding where a parcel sits determines what it's worth and what risk remains</div>
+      </div>
+    </div>
+
+    <div class="lot-row">
+      <div class="lot-card">
+        <div class="lot-top" style="background:#e05555"></div>
+        <div class="lot-inner">
+          <div class="lot-emoji">🌿</div>
+          <div class="lot-stage">Stage 1</div>
+          <h4>Raw Land</h4>
+          <p>Nothing on it. No approvals, no utilities, no roads. Cheapest to buy but highest risk — you still need government approval.</p>
+        </div>
+      </div>
+      <div class="lot-card">
+        <div class="lot-top" style="background:#b7882c"></div>
+        <div class="lot-inner">
+          <div class="lot-emoji">📄</div>
+          <div class="lot-stage">Stage 2</div>
+          <h4>Entitled</h4>
+          <p>City has approved the subdivision layout. No physical work done, but the "paper" — the legal approval — has value.</p>
+        </div>
+      </div>
+      <div class="lot-card">
+        <div class="lot-top" style="background:#2563a8"></div>
+        <div class="lot-inner">
+          <div class="lot-emoji">📐</div>
+          <div class="lot-stage">Stage 3</div>
+          <h4>Blue-Top</h4>
+          <p>Land has been graded and staked out, but no utilities yet. Mid-stage — roads and pipes still need to be installed.</p>
+        </div>
+      </div>
+      <div class="lot-card">
+        <div class="lot-top" style="background:#1a7a4a"></div>
+        <div class="lot-inner">
+          <div class="lot-emoji">🏠</div>
+          <div class="lot-stage">Stage 4</div>
+          <h4>Finished Lots</h4>
+          <p>Roads, sewer, water, electric — everything installed. Builder can start construction immediately. Highest value.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-body">
+        <div class="callout-label">Key Insight</div>
+        <p>Each stage de-risks the deal for the next buyer. You make money by taking something from a lower stage to a higher stage — absorbing the risk and getting paid for it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DD CHECKLIST -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔍</div>
+      <div>
+        <h3>Due Diligence Checklist</h3>
+        <div class="section-sub">Verify everything before your deposit goes non-refundable</div>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-label">Hard Rule</div>
+        <p>Do NOT go <span class="term" data-def="When your earnest money deposit becomes non-refundable. If you discover a deal-killer after going hard, you lose your deposit.">hard on your deposit</span> until every item below is resolved. Each open item is a potential deal-killer.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>📌 Stage 1 — Initial Screening (New Lead)</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <ul>
+          <li>Property address</li>
+          <li>Parcel number (from county GIS or LandGlide)</li>
+          <li>Total acreage</li>
+          <li>Current zoning and number of units allowed</li>
+          <li>Unit type: Single Family, Multifamily, or Commercial?</li>
+          <li>Is there an existing survey on file?</li>
+          <li>Asking price</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>🔌 Stage 2A — Utilities (Can You Get Water, Sewer, Power?)</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <ul>
+          <li>Get the electric utility company's phone number and call them</li>
+          <li>Obtain a <span class="term" data-def="A formal letter from a utility company confirming they can connect your development to their system. Required before finalizing plans.">Letter of Availability</span> for sewer, water, and electricity</li>
+          <li>Obtain a sewer/water map — confirm the lines run near the property</li>
+          <li>Confirm gas proximity if needed</li>
+        </ul>
+        <div class="callout warning" style="margin-top:14px">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-label">Why This Kills Deals</div>
+            <p>If sewer lines are 2 miles away, you may have to pay to extend them — potentially $500K–$2M+. Always check utility proximity before spending anything on engineering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>🌿 Stage 2B — Environmental &amp; Physical Characteristics</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <ul>
+          <li>Any water features, wetlands, or environmental issues on or near the property?</li>
+          <li>Has a <span class="term" data-def="A soil study that tests whether the ground can support the weight of buildings and infrastructure. Poor soil = expensive foundations.">geotechnical study</span> been done?</li>
+          <li>Any power transmission lines, gas pipelines, or utility easements crossing the land? (You can't build on these)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-btn" onclick="toggleAcc(this)">
+        <span>🚗 Stage 2C — Road Access &amp; Easements</span>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="accordion-content">
+        <ul>
+          <li>Does the property touch a public road? If not, is there a legal <span class="term" data-def="A legal right to use someone else's land for a specific purpose — like a driveway that crosses a neighbor's property to reach yours.">easement</span> for access?</li>
+          <li>Identify all ingress/egress (entry/exit) points</li>
+          <li>Review all recorded easements that might restrict what you can build</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING FORMULA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🧮</div>
+      <div>
+        <h3>The Lot Pricing Formula</h3>
+        <div class="section-sub">Work backward from home prices — never anchor to what the seller asks</div>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-title">Step-by-Step Pricing — Example: $425,000 Home Market</div>
+      <div class="formula-row">
+        <div class="formula-box-item">
+          <div class="fi-label">Comparable Home Sale Price</div>
+          <div class="fi-val">$425,000</div>
+        </div>
+        <div class="formula-op">×25%</div>
+        <div class="formula-box-item">
+          <div class="fi-label">Builder's Lot Budget</div>
+          <div class="fi-val">$106,250</div>
+        </div>
+        <div class="formula-op">−</div>
+        <div class="formula-box-item">
+          <div class="fi-label">Dev/Infrastructure Cost</div>
+          <div class="fi-val">$60,000</div>
+        </div>
+        <div class="formula-op">=</div>
+        <div class="formula-box-item">
+          <div class="fi-label">Gross Paper Value</div>
+          <div class="fi-val">$46,250</div>
+        </div>
+        <div class="formula-op">×70%</div>
+        <div class="formula-box-item formula-result">
+          <div class="fi-label">Max Offer to Landowner</div>
+          <div class="fi-val">~$37,000</div>
+        </div>
+      </div>
+      <div class="formula-note">Scale to 50 lots → ~$1,000,000 in profit · The 25% rule = what national builders typically allocate for a finished lot</div>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="callout info">
+        <div class="callout-icon">📐</div>
+        <div class="callout-body">
+          <div class="callout-label">The 25% Rule</div>
+          <p>National builders typically budget about 25% of the finished home's sale price for the lot. So if homes sell for $400K, they can pay ~$100K for a fully developed lot. This is your revenue target per lot.</p>
+        </div>
+      </div>
+      <div class="callout warning">
+        <div class="callout-icon">🛡️</div>
+        <div class="callout-body">
+          <div class="callout-label">The 70% Buffer</div>
+          <p>You offer only 70% of the gross paper value — that 30% spread is your profit margin. Never offer 100%. Run the formula, then negotiate down from that number.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIVIL ENGINEER -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">👷</div>
+      <div>
+        <h3>Hiring a Civil Engineer</h3>
+        <div class="section-sub">The most important contractor you'll hire — choose carefully</div>
+      </div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?w=600&q=75" alt="Civil engineering blueprints" onerror="this.style.display='none'">
+        <div class="photo-card-body">
+          <div class="photo-card-label">What Civil Engineers Do</div>
+          <h4>They Design the Underground World</h4>
+          <p>Every road, sewer line, water main, and drainage channel on your development is designed by the civil engineer. Their plans are what gets submitted to the city for approval.</p>
+        </div>
+      </div>
+      <div class="photo-card">
+        <img src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?w=600&q=75" alt="Construction grading equipment" onerror="this.style.display='none'">
+        <div class="photo-card-body">
+          <div class="photo-card-label">What Gets Built</div>
+          <h4>Horizontal Infrastructure</h4>
+          <p>Roads, stormwater pipes, sewer mains, water lines, grading — everything that has to exist before a single home can be built. This is called "horizontal development."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-label">Critical Warning</div>
+        <p>A bad civil engineer can cost you hundreds of thousands in bad estimates, missed issues, or failed city submittals. Their relationship with city planning staff is as valuable as their technical skill. Pick engineers known and trusted in that specific city.</p>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Service</th><th>What It Is</th><th>Why It Matters</th></tr></thead>
+      <tbody>
+        <tr><td>Surveying</td><td>Precisely measuring and mapping the land's legal boundaries</td><td>Foundational — all other work depends on knowing exactly where the property lines are</td></tr>
+        <tr><td>Geo Tech</td><td>Soil testing to determine what the ground can support</td><td>Bad soil = expensive foundations or failed infrastructure. Must be known early.</td></tr>
+        <tr><td>Environmental</td><td>Phase 1 and 2 environmental assessments</td><td>Finds contamination, wetlands, and <span class="term" data-def="Recognized Environmental Conditions — evidence of past contamination or hazardous material found during an environmental study.">RECs</span> before you're committed to the land</td></tr>
+        <tr><td>Endangered Species</td><td>Survey for protected plants or animals on the property</td><td>A single protected species on-site can stop your entire project by law</td></tr>
+        <tr><td>Streams &amp; Buffers</td><td>Wetland delineation and Army Corps jurisdiction determination</td><td>Defines how much land you actually can't build on</td></tr>
+        <tr><td>Plat Submittal</td><td>Preparing and submitting the subdivision plat to the city</td><td>The actual deliverable that gets your project approved</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <div class="callout-icon">⏱️</div>
+      <div class="callout-body">
+        <div class="callout-label">Timing Rule</div>
+        <p>Do NOT commission full civil drawings until the <span class="term" data-def="The first major city approval of your subdivision layout — roads, lots, and general design. Getting this approved is the 'green light' to spend serious money on detailed engineering.">Preliminary Plat</span> is approved by the city. Prelim plat approval = green light for deeper spending.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENVIRONMENTAL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🌊</div>
+      <div>
+        <h3>Environmental Assessment &amp; Wetlands</h3>
+        <div class="section-sub">Silent deal-killers — identify early or pay the price later</div>
+      </div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Wetland_buffer_demarcation.jpg/640px-Wetland_buffer_demarcation.jpg" alt="Wetland delineation flags" onerror="this.style.display='none'">
+        <div class="photo-card-body">
+          <div class="photo-card-label">Wetland Delineation</div>
+          <h4>Field Flagging — Where You Can't Build</h4>
+          <p>Environmental scientists physically walk the land and mark the edges of any protected wetlands or streams with flags. These areas (plus required buffer zones) are removed from your buildable area.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Phase 1 Environmental Site Assessment — What It Does</h4>
+        <ul>
+          <li>Reviews the property's history — prior uses, past owners</li>
+          <li>Physical site inspection for visual signs of contamination</li>
+          <li>Checks federal, state, and local environmental records</li>
+          <li>Identifies any <span class="term" data-def="Recognized Environmental Conditions — evidence of current or past contamination that needs further investigation.">RECs</span> (Recognized Environmental Conditions)</li>
+          <li>If RECs are found → triggers Phase 2 (physical soil/water testing)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-icon">🚨</div>
+      <div class="callout-body">
+        <div class="callout-label">Biggest Risk in the Business</div>
+        <p>Discovering a <span class="term" data-def="A wetland or stream under federal (Army Corps of Engineers) or state jurisdiction. You need permits to disturb these, and you may have to buy mitigation credits costing tens of thousands of dollars.">jurisdictional wetland</span> after site plan approval can require a complete redesign, expensive mitigation credits, and Army Corps permitting — adding months and significant cost. Delineate early. Always.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /m2 -->
+
+<!-- ══════════════════════════════════════════
+  MODULE 3
+══════════════════════════════════════════ -->
+<div id="m3" class="module">
+
+  <div class="module-banner">
+    <img class="module-banner-img" src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=75" alt="City hall government building" onerror="this.style.display='none'">
+    <div>
+      <div class="module-banner-num">Module 3 · 10 Minutes</div>
+      <h2>The Entitlement Process</h2>
+      <p>Entitlement is where the majority of value is created. You buy risk (raw land) and sell certainty (approved paper). This module walks through every stage, from your first city meeting to selling finished lots.</p>
+    </div>
+  </div>
+
+  <!-- WHAT IS ENTITLEMENT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📜</div>
+      <div>
+        <h3>What Is Entitlement — and Why It Matters</h3>
+        <div class="section-sub">The process of converting raw land into government-approved, legally buildable lots</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-label">The Value Creation Engine</div>
+        <p>Raw land sells for, say, $37,000 per lot. After entitlement — with city approval and no physical work done — that same lot is worth $46,000+. You created $9,000+ per lot just by getting a government stamp of approval. On 50 lots, that's $450,000 created through paperwork and process.</p>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card">
+        <h4>📐 Civil Drawings = Blueprint for the Ground</h4>
+        <p>Just as a house needs architectural plans, land needs civil drawings before it can be developed. Civil drawings show every underground system: roads, sewer, water, drainage. The city must approve these before construction can begin.</p>
+      </div>
+      <div class="card">
+        <h4>🚪 Two Exit Strategies, Same Process</h4>
+        <p>Whether you plan to sell the paper or develop the lots yourself, the entitlement process is the same. The decision of which path to take depends on your capital availability and risk tolerance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW CHART -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🗺️</div>
+      <div>
+        <h3>The 10-Stage Entitlement Flow</h3>
+        <div class="section-sub">From raw land to builder sale — every step in order</div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">1</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>Concept Plan — Verbal Approval from City</h4>
+          <p>First meeting with city planning staff. Confirm feasibility: unit count, zoning, basic layout. <strong>No money spent yet.</strong> This is a free alignment check to make sure the city will support your project before you invest in engineering.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">2</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>Preliminary Plat Approval ⭐</h4>
+          <p>Your engineer submits a <span class="term" data-def="A map filed with the city showing how land will be subdivided into lots, streets, and open areas. Must be approved by the city before development proceeds.">preliminary plat</span> to the city for review. The city checks layout, density, road design, and utility connections. <strong>Approval = green light to spend real money on engineering.</strong></p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">3</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>LOI / Builder Earnest Money Goes Hard</h4>
+          <p>You get a <span class="term" data-def="Letter of Intent — a document from a homebuilder expressing their intent to buy your lots at an agreed price. When their earnest money 'goes hard,' their deposit becomes non-refundable.">LOI</span> from one or more builders. Contracts are signed, and builder earnest money becomes non-refundable. Light civil engineering begins. This validates your project before heavy spending.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">4</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>Civil Drawing Design</h4>
+          <p>Full civil drawings are commissioned. All major studies are completed: Geo Tech, Environmental Phase 1 &amp; 2, Endangered Species. Traffic and hydro/wetlands studies are done here as needed.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">5</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>Civil Drawing Site Plan Approval</h4>
+          <p>City approves the final civil drawings and site plan. This is major — every road, lot, and utility line is now officially approved. Builder earnest money goes hard here if it hasn't already.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">6</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>SWPP / State Approval</h4>
+          <p>The <span class="term" data-def="Storm Water Pollution Prevention Plan — a federal requirement for any construction disturbing more than 1 acre. In Tennessee, filed through TDEC under the NPDES program.">SWPP</span> is filed and approved by the state. Required before any dirt can be moved. In Tennessee, this is the NPDES permit through TDEC. <strong>Have all civil bids locked before this stage — SWPP approval starts a 30-day close clock.</strong></p>
+        </div>
+      </div>
+
+      <!-- EXIT 7A -->
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot exit">7A</div><div class="flow-line"></div></div>
+        <div class="flow-body exit-card">
+          <h4>🏁 EXIT A — Sell the Approved Paper to a Builder <span class="tag tag-gold">Track A</span></h4>
+          <p>If you're doing a Paper Play (Track A): close the deal here. Typical close timeline is 45 days. The builder takes over all further development. You've converted raw land into approved paper and sold the approval.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">7B</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>If Developing Lots — Bid Civil Construction</h4>
+          <p>If you're continuing to Track B: must close on the land within 30 days of SWPP. You must have contractor bids and a construction budget in hand before you close.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">8</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>Develop the Lots — Horizontal Construction</h4>
+          <p>Physical construction begins: grading, road base, sewer and water installation, stormwater drainage. Takes the site from raw ground to <span class="term" data-def="Lots that have been graded and staked but don't yet have underground utilities installed. Think of it as the site being shaped but not yet plumbed.">blue-top</span> to fully finished lots.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot">9</div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>Final Plat Approval</h4>
+          <p>Engineer submits the final plat to the city for recording. City verifies all constructed improvements match the approved drawings. This officially creates individual legal lots in the county record.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot-wrap"><div class="flow-dot exit">10</div></div>
+        <div class="flow-body exit-card">
+          <h4>🏁 EXIT B — Sell Finished Lots to Builder <span class="tag tag-gold">Track B</span></h4>
+          <p>The finished lot sale closes — typically 35–45 days. This is maximum value: the builder receives fully improved, permit-ready lots and begins vertical construction immediately.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANNING STAFF -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🤝</div>
+      <div>
+        <h3>Working With City Planning Staff</h3>
+        <div class="section-sub">Your most important municipal relationship — build it early</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">🏛️</div>
+      <div class="callout-body">
+        <div class="callout-label">Why This Relationship Matters</div>
+        <p>Planning staff can tell you what will and won't get approved <strong>before you spend a dollar on engineering</strong>. A 30-minute meeting with planning staff can save you $50,000 in redesign costs.</p>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Question to Ask</th><th>Why You're Asking It</th></tr></thead>
+      <tbody>
+        <tr><td>What type of housing is needed in your area?</td><td>Tells you what density and product type has political support — critical for fast approval</td></tr>
+        <tr><td>What do planning commissioners like or dislike?</td><td>Lets you design to their preferences before submittal — avoids costly redesigns after rejection</td></tr>
+        <tr><td>What areas would re-zoning be supported in?</td><td>Lets you buy raw land at a discount in areas where zoning can be upgraded</td></tr>
+        <tr><td>What is the typical approval timeline?</td><td>Critical for underwriting — your profit depends on knowing how long you'll be carrying costs</td></tr>
+        <tr><td>Are there known infrastructure constraints nearby?</td><td>Reveals utility gaps, road capacity issues, or development moratoriums before you're committed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /m3 -->
+
+<!-- ══════════════════════════════════════════
+  MODULE 4
+══════════════════════════════════════════ -->
+<div id="m4" class="module">
+
+  <div class="module-banner">
+    <img class="module-banner-img" src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=600&q=75" alt="Business meeting investors" onerror="this.style.display='none'">
+    <div>
+      <div class="module-banner-num">Module 4 · 46 Minutes</div>
+      <h2>Raising Capital 101 — Building Your Foundation</h2>
+      <p>You don't need all your own money to do these deals. This module covers how to raise capital from investors, the legal framework, and how to build the credibility that makes people trust you with their money.</p>
+    </div>
+  </div>
+
+  <!-- SYNDICATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏦</div>
+      <div>
+        <h3>What Is Syndication?</h3>
+        <div class="section-sub">Pooling investor capital so you can do bigger deals than your own money allows</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <div class="callout-label">The Simple Definition</div>
+        <p><span class="term" data-def="Pooling money from multiple investors to fund a real estate deal. You manage everything; they provide the capital and receive a return.">Syndication</span> = you find the deal and run it, investors provide the money. Think of it like a movie — you're the director, investors are the production studio funding it. Everyone gets paid when the film (deal) succeeds.</p>
+      </div>
+    </div>
+
+    <div class="card-grid-3">
+      <div class="card">
+        <h4>You — The Operator</h4>
+        <p>Find the deal, manage every step of the process, execute the business plan, and return capital plus profit to investors. You get paid through fees and a share of profits.</p>
+      </div>
+      <div class="card">
+        <h4>Investors — Passive Capital</h4>
+        <p>Write a check, receive updates, and collect distributions when the deal closes. They are fully passive — relying on your expertise and execution.</p>
+      </div>
+      <div class="card">
+        <h4>Legal Entity (LLC/LP)</h4>
+        <p>The legal wrapper that governs how profits are split, how investors are protected, and when distributions are paid. Set up by a securities attorney.</p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-val">$700<span>K</span></div>
+        <div class="stat-label">Land purchase price<br>(HBG Capital case study)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">$6.6<span>M</span></div>
+        <div class="stat-label">Total project revenue<br>(same deal)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">$829<span>K</span></div>
+        <div class="stat-label">Net profit<br>(to the developer)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPITAL RAISING JOURNEY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📈</div>
+      <div>
+        <h3>The 3 Stages of Capital Raising</h3>
+        <div class="section-sub">You always start with people who know you — do not skip stages</div>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Stage</th><th>Regulation</th><th>Who Can Invest</th><th>Can You Advertise?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1 · Friends &amp; Family</td>
+          <td><span class="tag tag-blue">506(b)</span></td>
+          <td>People you already have a relationship with. Don't need to be officially accredited, but must have investing experience ("sophisticated"). Max 35 non-accredited.</td>
+          <td><span style="color:var(--red);font-weight:600">❌ No advertising</span></td>
+        </tr>
+        <tr>
+          <td>2 · Accredited Investors</td>
+          <td><span class="tag tag-gold">506(c)</span></td>
+          <td>No prior relationship required. ALL investors must be verified accredited — meaning $200K+ income ($300K joint) OR $1M+ net worth excluding their home.</td>
+          <td><span style="color:var(--green);font-weight:600">✅ Can advertise publicly</span></td>
+        </tr>
+        <tr>
+          <td>3 · Institutions</td>
+          <td>Varies</td>
+          <td>Family offices, pension funds, private equity. They require an established track record, professional materials, and institutional-grade reporting.</td>
+          <td>Varies</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout danger">
+      <div class="callout-icon">⚖️</div>
+      <div class="callout-body">
+        <div class="callout-label">Legal Note</div>
+        <p>Always work with a <span class="term" data-def="A lawyer specializing in SEC regulations around raising money from investors. They structure your offering documents and ensure legal compliance.">securities attorney</span> when structuring any syndication. SEC violations carry serious penalties including fines and criminal charges. This is not legal advice — consult qualified counsel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 HURDLES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🧠</div>
+      <div>
+        <h3>The 4 Psychological Hurdles Every Investor Must Clear</h3>
+        <div class="section-sub">You can't shortcut this sequence — every investor goes through it in order</div>
+      </div>
+    </div>
+
+    <div class="hurdle-row">
+      <div class="hurdle-card">
+        <div class="hurdle-big">1</div>
+        <h4>KNOW</h4>
+        <p>People can't invest with you if they don't know you exist. Build visibility through content, your network, and showing up consistently where your investors are.</p>
+      </div>
+      <div class="hurdle-card">
+        <div class="hurdle-big">2</div>
+        <h4>LIKE</h4>
+        <p>People invest with people they like. Tell your story authentically. Show your personality. Be a real human being, not a pitch machine.</p>
+      </div>
+      <div class="hurdle-card">
+        <div class="hurdle-big">3</div>
+        <h4>TRUST</h4>
+        <p>The biggest hurdle. Trust is built through consistency, transparency, social proof, and track record over time. You cannot rush this step.</p>
+      </div>
+      <div class="hurdle-card">
+        <div class="hurdle-big">4</div>
+        <h4>SCARCITY</h4>
+        <p>Once they know, like, and trust you — create urgency. Deals have limited allocation. Don't chase investors; let deals fill up naturally.</p>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">➡️</div>
+      <div class="callout-body">
+        <div class="callout-label">The Sequence Matters</div>
+        <p>No investor will trust you before they like you. No investor will like you before they know you. Work through each stage deliberately — every piece of content, every conversation, every deal documented moves people through this funnel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GET PEOPLE TO LIKE YOU -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📱</div>
+      <div>
+        <h3>Three Tools for Building Likeability</h3>
+        <div class="section-sub">Consistent, authentic visibility is what converts strangers into investors</div>
+      </div>
+    </div>
+
+    <div class="card-grid-3">
+      <div class="card">
+        <h4>1 · Tell Your Story</h4>
+        <p>Investors connect with a person, not a pitch deck. Use the <span class="term" data-def="A narrative framework (by Donald Miller) that positions YOU as the guide helping your investor (the hero) solve their problem. It's a structured way to tell a compelling story.">StoryBrand framework</span> to structure your journey — where you came from, the problem you solved, and how you can help them.</p>
+      </div>
+      <div class="card">
+        <h4>2 · Videos of You</h4>
+        <p>Short-form videos (30–90 seconds) documenting your deals, site visits, meetings. <strong>Rule #1: Don't teach. Document.</strong> People invest in people they've watched work and grow.</p>
+      </div>
+      <div class="card">
+        <h4>3 · Personal Website</h4>
+        <p>A professional website housing your story, deal history, and contact info. It's your 24/7 investor pitch — the first thing a potential investor checks when deciding whether to take you seriously.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORYBRAND -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📖</div>
+      <div>
+        <h3>The StoryBrand Framework — Applied to Capital Raising</h3>
+        <div class="section-sub">You are the guide. Your investor is the hero with a problem.</div>
+      </div>
+    </div>
+
+    <div class="story-chain">
+      <div class="story-node">
+        <div class="sn-label">Character</div>
+        <p>Your investor — seeking returns, capital preservation, passive income</p>
+      </div>
+      <div class="story-node">
+        <div class="sn-label">Has a Problem</div>
+        <p>Can't access quality deals. Doesn't know where to deploy capital.</p>
+      </div>
+      <div class="story-node">
+        <div class="sn-label">Meets a Guide</div>
+        <p>You — experienced developer with deal flow and proven systems</p>
+      </div>
+      <div class="story-node">
+        <div class="sn-label">Who Has a Plan</div>
+        <p>Your deal structure, terms, process, and communication cadence</p>
+      </div>
+      <div class="story-node">
+        <div class="sn-label">Ends in Success</div>
+        <p>Returns paid, capital returned, investor's portfolio grows</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">⭐</div>
+      <div>
+        <h3>Creating Authority — Social Proof</h3>
+        <div class="section-sub">Evidence that you've done it before is worth more than any pitch deck</div>
+      </div>
+    </div>
+
+    <div class="card-grid-3">
+      <div class="card">
+        <h4>📸 Before &amp; After Photos</h4>
+        <p>Raw land → finished subdivision. Visual documentation of the transformation. Most powerful trust signal for investors who haven't seen the process before.</p>
+      </div>
+      <div class="card">
+        <h4>🎥 Investor Testimonials</h4>
+        <p>Real people talking about their experience. Video beats written. A 60-second video of a happy investor is worth more than pages of marketing copy.</p>
+      </div>
+      <div class="card">
+        <h4>💵 Distribution Photos</h4>
+        <p>Photos of investors receiving their returns. The single most compelling piece of social proof you can collect. Document every distribution event.</p>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">📌</div>
+      <div class="callout-body">
+        <div class="callout-label">Action Item — Start Now</div>
+        <p>Start documenting today, even with no closed deals. Photos from site visits, meetings with planning staff, engineer walkthroughs — all of it builds credibility over time. Every piece of content is a deposit in your trust bank.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div>
+        <h3>Real Deal Case Study — HBG Capital</h3>
+        <div class="section-sub">This is how a completed deal is presented to potential investors — build your own version for every closed project</div>
+      </div>
+    </div>
+
+    <div class="case-split">
+      <table class="case-table">
+        <thead><tr><th colspan="2">Total Project Overview</th></tr></thead>
+        <tbody>
+          <tr><td>Purchase Price</td><td>$700,000</td></tr>
+          <tr><td>Construction Costs</td><td>$3,626,811</td></tr>
+          <tr><td>Attorney Fees</td><td>$63,000</td></tr>
+          <tr><td>Investor Profit Distributions</td><td>$912,864</td></tr>
+          <tr><td>Impact Fees</td><td>$450,046</td></tr>
+          <tr><td>Property Taxes</td><td>$12,143</td></tr>
+          <tr class="total-row"><td>Total Revenue</td><td>$6,594,000</td></tr>
+          <tr class="total-row"><td>HBG Net Profit</td><td>$829,137</td></tr>
+        </tbody>
+      </table>
+      <table class="case-table">
+        <thead><tr><th colspan="2">Investor Capital Required</th></tr></thead>
+        <tbody>
+          <tr><td>Land Purchase</td><td>$700,000</td></tr>
+          <tr><td>Construction Costs</td><td>$3,626,811</td></tr>
+          <tr><td>Impact Fees</td><td>$450,046</td></tr>
+          <tr class="total-row"><td>Total Capital Needed</td><td>$4,776,857</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">📋</div>
+      <div class="callout-body">
+        <div class="callout-label">How to Use This</div>
+        <p>A completed deal with real numbers, real photos, and real investor testimonials closes more investors than any marketing material. Build your own version of this case study for every deal you close.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30-DAY CHALLENGE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📅</div>
+      <div>
+        <h3>The 30-Day Social Media Challenge</h3>
+        <div class="section-sub">The fastest way to build the Know → Like → Trust funnel</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">🎯</div>
+      <div class="callout-body">
+        <div class="callout-label">The Goal</div>
+        <p>When a potential investor Googles your name or checks your Instagram, they should see an <strong>active, working operator</strong> — not a blank profile. Thirty days of consistent content accomplishes this.</p>
+      </div>
+    </div>
+
+    <ul class="check-list">
+      <li>Post short videos (30–90 seconds) of your day-to-day process on site</li>
+      <li>Show site visits, city hall meetings, and conversations with engineers and planners</li>
+      <li>Share wins AND setbacks — authenticity builds more trust than polished, perfect content</li>
+      <li>Prioritize consistency over quality — posting every day matters more than production value</li>
+      <li>Tag the deal location, the city, and local builders — builds local name recognition</li>
+      <li><strong>Rule #1: Don't teach. Document.</strong> You don't need to be an expert. You just need to be visible and working.</li>
+    </ul>
+  </div>
+
+</div><!-- /m4 -->
+
+</div><!-- /page -->
+
+<script>
+  function showModule(id, btn) {
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleAcc(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // Close all in same section
+    const section = btn.closest('.section');
+    section.querySelectorAll('.accordion-btn.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      content.classList.add('open');
+    }
+  }
+</script>
+</body>
+</html>
